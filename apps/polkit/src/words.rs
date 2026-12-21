@@ -14,6 +14,11 @@ pub static CHINESE: &[(&str, &str)] = &[
     ("Authentication is unavailable.", "身份验证不可用。"),
     ("Authentication failed.", "身份验证失败。"),
     (
+        "Authentication failed. Please try again.",
+        "身份验证失败，请重试。",
+    ),
+    ("Too many failed attempts.", "失败次数过多。"),
+    (
         "No account can authorize this action.",
         "没有可授权此操作的账户。",
     ),
@@ -42,4 +47,33 @@ pub static CHINESE: &[(&str, &str)] = &[
         "No app on this device opens this.",
         "此设备上没有可打开它的应用。",
     ),
+    ("Files", "文件"),
+    ("Home", "主目录"),
+    ("Name", "名称"),
+    ("Open", "打开"),
+    ("Save", "保存"),
+    ("Choose", "选择"),
+    ("Replace", "替换"),
+    ("Open file", "打开文件"),
+    ("Save file", "保存文件"),
+    ("Save files", "保存多个文件"),
+    ("Choose a folder", "选择文件夹"),
+    (
+        "{name} is already here. Replace it?",
+        "此处已有 {name}，要替换吗？",
+    ),
+    ("This folder cannot be opened.", "无法打开此文件夹。"),
+    ("This folder is empty.", "此文件夹为空。"),
+    ("Nothing here to show.", "此处没有可显示的项目。"),
 ];
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn table_is_sound() {
+        assert_eq!(
+            denial_look::words::faults(super::CHINESE),
+            Vec::<String>::new()
+        );
+    }
+}
