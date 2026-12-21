@@ -228,7 +228,12 @@ impl Engine {
     }
 
     fn open_wanted(&mut self) {
-        let wanted = self.wanted.clone().or_else(|| Facing::Back.camera(&self.cameras).map(|camera| camera.id.clone()));
+        let wanted = self.wanted.clone().or_else(|| {
+            Facing::Front
+                .camera(&self.cameras)
+                .or_else(|| Facing::Back.camera(&self.cameras))
+                .map(|camera| camera.id.clone())
+        });
         let Some(id) = wanted else {
             return self.failed("no camera".into());
         };

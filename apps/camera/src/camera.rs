@@ -293,7 +293,10 @@ impl Camera {
                 // The camera thread opens the main back camera until told
                 // otherwise.
                 if self.camera.is_none() {
-                    self.camera = Facing::Back.camera(&cameras).map(|camera| camera.id.clone());
+                    self.camera = Facing::Front
+                        .camera(&cameras)
+                        .or_else(|| Facing::Back.camera(&cameras))
+                        .map(|camera| camera.id.clone());
                 }
                 self.cameras = cameras;
             }
